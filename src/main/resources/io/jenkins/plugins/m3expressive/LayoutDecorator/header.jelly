@@ -1,0 +1,8 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core">
+  <j:set var="assets" value="${resURL}/plugin/m3-expressive-theme"/>
+  <link rel="stylesheet" href="${assets}/layout.css"/>
+  <script src="${assets}/console.js" defer="defer"/>
+  <script src="${assets}/stage-view.js" defer="defer"/>
+  <script src="${assets}/dashboard.js" defer="defer"/>
+</j:jelly>
