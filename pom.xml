@@ -12,6 +12,18 @@
   <version>2.1.0</version>
   <packaging>hpi</packaging>
   <name>M3 Expressive Theme</name>
+  <url>https://github.com/guitar-dev-io/jenkins-m3-expressive-theme</url>
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+  <scm>
+    <connection>scm:git:https://github.com/guitar-dev-io/jenkins-m3-expressive-theme.git</connection>
+    <url>https://github.com/guitar-dev-io/jenkins-m3-expressive-theme</url>
+    <tag>v2.1.0</tag>
+  </scm>
   <properties>
     <jenkins.baseline>2.555</jenkins.baseline>
     <jenkins.version>${jenkins.baseline}.3</jenkins.version>

@@ -40,18 +40,9 @@
 
 ## ติดตั้ง
 
-### 1. Build ไฟล์ `.hpi`
+### 1. ดาวน์โหลด
 
-ต้องมี Docker
-
-```sh
-git clone https://github.com/guitar-dev-io/jenkins-m3-expressive-theme.git
-cd jenkins-m3-expressive-theme
-docker run --rm -v "$PWD":/src -v m3-theme-m2:/root/.m2 -w /src \
-  maven:3-eclipse-temurin-21 mvn clean package -DskipTests
-```
-
-ไฟล์ที่ได้คือ `target/m3-expressive-theme.hpi`
+โหลดไฟล์ `m3-expressive-theme.hpi` จาก [Release ล่าสุด](https://github.com/guitar-dev-io/jenkins-m3-expressive-theme/releases/latest)
 
 ### 2. ลงใน Jenkins
 
@@ -93,3 +84,20 @@ appearance:
 ## ถอนการติดตั้ง
 
 ไปที่ **Manage Jenkins → Plugins → Installed plugins** ถอน **M3 Expressive Theme** แล้ว restart ไม่กระทบ job หรือ build
+
+## Build เอง
+
+ต้องมี Docker
+
+```sh
+git clone https://github.com/guitar-dev-io/jenkins-m3-expressive-theme.git
+cd jenkins-m3-expressive-theme
+docker run --rm -v "$PWD":/src -v m3-theme-m2:/root/.m2 -w /src \
+  maven:3-eclipse-temurin-21 mvn clean package -DskipTests
+```
+
+ไฟล์ที่ได้คือ `target/m3-expressive-theme.hpi`
+
+## License
+
+[MIT](LICENSE)
