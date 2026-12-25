@@ -809,7 +809,7 @@ html:root {
     border-color: var(--md-outline-variant);
     border-radius: var(--md-shape-l);
     background: var(--md-surface-container);
-    box-shadow: 0 0 0 999em rgb(0 0 0 / 0.4), var(--md-shadow);
+    box-shadow: 0 0 0 999em var(--dialog-backdrop-background, transparent), var(--md-shadow);
     color: var(--md-on-surface);
 
     .header {
