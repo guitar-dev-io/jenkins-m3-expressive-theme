@@ -51,9 +51,18 @@ appearance:
       dark: "m3SageDark"
 ```
 
+### Turning off the page layouts
+
+The layouts are on by default and apply to every user of the controller. To keep the standard Jenkins pages and use only the colors, clear **Use the M3 Expressive layouts** on the same page, or set:
+
+```yaml
+appearance:
+  m3Layouts:
+    enabled: false
+```
+
 ## Limitations
 
-- The page layouts apply to every user of the controller and cannot be turned off separately from the plugin.
 - Parallel stages are shown one after another.
 - Folder summaries cover jobs up to one subfolder deep and update when the page is reloaded.
 

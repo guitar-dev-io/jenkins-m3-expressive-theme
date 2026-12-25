@@ -5,7 +5,9 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import hudson.ExtensionList;
 import io.jenkins.plugins.casc.misc.ConfiguredWithCode;
 import io.jenkins.plugins.casc.misc.JenkinsConfiguredWithCodeRule;
 import io.jenkins.plugins.casc.misc.junit.jupiter.WithJenkinsConfiguredWithCode;
@@ -48,5 +50,21 @@ class M3ThemeTest {
             assertEquals(404, other.getWebResponse().getStatusCode());
             assertThat(other.getWebResponse().getContentAsString(), not(containsString("--md-primary")));
         }
+    }
+
+    @Test
+    @ConfiguredWithCode("layouts-off.yml")
+    void layoutsCanBeTurnedOff(JenkinsConfiguredWithCodeRule j) throws Exception {
+        try (var client = j.createWebClient().withJavaScriptEnabled(false)) {
+            String html = client.goTo("").getWebResponse().getContentAsString();
+            assertThat(html, not(containsString("/plugin/m3-expressive-theme/")));
+        }
+    }
+
+    @Test
+    @ConfiguredWithCode("layouts-off.yml")
+    void layoutSettingSurvivesReload(JenkinsConfiguredWithCodeRule j) {
+        ExtensionList.lookupSingleton(LayoutDecorator.class).save();
+        assertFalse(new LayoutDecorator().isEnabled());
     }
 }

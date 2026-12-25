@@ -1,0 +1,8 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+  <f:section title="${%M3 Expressive layouts}">
+    <f:entry field="enabled">
+      <f:checkbox title="${%Use the M3 Expressive layouts for the dashboard, Stage View, build and console pages}"/>
+    </f:entry>
+  </f:section>
+</j:jelly>
