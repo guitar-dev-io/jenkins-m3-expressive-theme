@@ -1,0 +1,5 @@
+appearance:
+  themeManager:
+    theme:
+      light: "m3SageLight"
+      dark: "m3DuskDark"
